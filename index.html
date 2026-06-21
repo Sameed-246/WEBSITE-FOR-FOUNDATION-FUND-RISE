@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTF | Official Teachers' Federation Portal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Global Loader -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <p>Securing Connection...</p>
+        </div>
+    </div>
+
+    <div class="app-shell">
+        
+        <!-- Landing Page -->
+        <section id="landingPage" class="page active">
+            <header class="hero-section">
+                <div class="gov-badge">
+                    <i class="fas fa-shield-check"></i> Verified Official Portal
+                </div>
+                <div class="brand-container">
+                    <img src="http://aptf1938nellore.50webs.com/heading2.jpg" alt="APTF Logo" class="main-logo">
+                    <h1>APTF Federation</h1>
+                    <p>Upholding the dignity and rights of educators since 1938.</p>
+                </div>
+            </header>
+
+            <div class="portal-grid">
+                <button class="portal-card" onclick="navigateTo('teacherLogin')">
+                    <div class="card-icon blue">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Teacher Portal</h3>
+                        <p>Access profile & welfare funds</p>
+                    </div>
+                    <i class="fas fa-arrow-right-long"></i>
+                </button>
+
+                <button class="portal-card" onclick="navigateTo('adminLogin')">
+                    <div class="card-icon gold">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Administration</h3>
+                        <p>Management & Audit tools</p>
+                    </div>
+                    <i class="fas fa-arrow-right-long"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Teacher Login -->
+        <section id="teacherLogin" class="page">
+            <nav class="internal-nav">
+                <button class="icon-btn" onclick="navigateTo('landingPage')"><i class="fas fa-chevron-left"></i></button>
+                <h2>Member Sign In</h2>
+            </nav>
+
+            <div class="auth-card">
+                <div id="phoneStep">
+                    <div class="input-group">
+                        <label>Mobile Number</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">+91</span>
+                            <input type="tel" id="teacherPhone" placeholder="Enter 10-digit number" maxlength="10">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="handleSendOTP()">Request Access Code</button>
+                </div>
+
+                <div id="otpStep" class="hidden">
+                    <div class="input-group">
+                        <label>Verification Code</label>
+                        <input type="text" id="teacherOTP" placeholder="000000" maxlength="6" class="otp-input">
+                        <small class="hint">Demo Code: 123456</small>
+                    </div>
+                    <button class="btn btn-primary" onclick="handleVerifyOTP()">Authenticate</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Dashboard -->
+        <section id="teacherDashboard" class="page">
+            <header class="dashboard-header">
+                <div class="user-profile">
+                    <div class="avatar-circle" id="profileInitial">T</div>
+                    <div class="user-meta">
+                        <h4 id="displayTeacherName">Welcome Member</h4>
+                        <span id="displayMandal">Andhra Pradesh</span>
+                    </div>
+                </div>
+                <button class="logout-pill" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </header>
+
+            <div class="scroll-content">
+                <!-- Profile Progress -->
+                <div class="glass-card profile-section">
+                    <div class="section-header">
+                        <h3>Member Profile</h3>
+                        <span class="badge-lite" id="progressText">0/4 Completed</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" placeholder="As per Service Register">
+                        </div>
+                        <div class="input-group">
+                            <label>District</label>
+                            <select id="districtSelect" onchange="populateMandals()">
+                                <option value="">Select District</option>
+                                <option value="Nellore">Nellore</option>
+                                <option value="Guntur">Guntur</option>
+                                <option value="Tirupati">Tirupati</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Mandal</label>
+                            <select id="mandalSelect" disabled>
+                                <option>Select District First</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>School Name</label>
+                            <input type="text" id="schoolInput" placeholder="Enter school name">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="saveProfileBtn" onclick="handleSaveProfile()" disabled>Update Records</button>
+                </div>
+
+                <!-- Welfare Contribution -->
+                <div class="glass-card contribution-section hidden" id="welfareCard">
+                    <h3>Welfare Contribution</h3>
+                    <p class="section-desc">Support the teacher community through monthly contributions.</p>
+                    
+                    <div class="amount-selector">
+                        <button class="amt-pill active" data-amt="200">₹200</button>
+                        <button class="amt-pill" data-amt="500">₹500</button>
+                        <button class="amt-pill" id="customTrigger">Custom</button>
+                    </div>
+                    <input type="number" id="customAmount" class="hidden custom-input" placeholder="Enter Amount (₹)">
+
+                    <button class="btn btn-primary btn-lg" onclick="showUPIDetails()">Generate Payment ID</button>
+
+                    <div id="upiInfo" class="hidden upi-box">
+                        <div class="upi-details">
+                            <div class="upi-row"><span>Beneficiary</span><strong>APTF Federation</strong></div>
+                            <div class="upi-row"><span>UPI ID</span><strong>aptf@icici</strong></div>
+                            <div class="upi-row total"><span>Payable</span><strong>₹<span id="finalAmt">200</span></strong></div>
+                        </div>
+                        <button class="btn btn-success" onclick="processPayment()">Complete Payment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login -->
+        <section id="adminLogin" class="page">
+            <nav class="internal-nav">
+                <button class="icon-btn" onclick="navigateTo('landingPage')"><i class="fas fa-chevron-left"></i></button>
+                <h2>Admin Console</h2>
+            </nav>
+            <div class="auth-card">
+                <div class="input-group">
+                    <label>Admin ID</label>
+                    <input type="text" id="adminId" placeholder="Enter username">
+                </div>
+                <div class="input-group">
+                    <label>Security Key</label>
+                    <input type="password" id="adminPass" placeholder="••••••••">
+                </div>
+                <button class="btn btn-dark" onclick="handleAdminLogin()">Secure Login</button>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="adminDashboard" class="page">
+            <header class="dashboard-header">
+                <h2>Admin Overview</h2>
+                <button class="logout-pill" onclick="handleLogout()"><i class="fas fa-power-off"></i></button>
+            </header>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <small>Total Collection</small>
+                    <h2 id="totalCash">₹0</h2>
+                </div>
+                <div class="stat-card">
+                    <small>Contributors</small>
+                    <h2 id="totalMembers">0</h2>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Contribution Logs</h3>
+                    <button class="export-btn" onclick="alert('Exporting to Excel...')"><i class="fas fa-download"></i></button>
+                </div>
+                <div id="recordList">
+                    <!-- Records dynamic -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
